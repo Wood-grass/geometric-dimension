@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>几何维度 - Geometric Dimension</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 主菜单 -->
+        <div id="main-menu" class="menu">
+            <h1>几何维度</h1>
+            <h2>Geometric Dimension</h2>
+            <div class="menu-buttons">
+                <button id="start-game">开始游戏</button>
+                <button id="level-select">关卡选择</button>
+                <button id="settings">设置</button>
+                <button id="leaderboard">排行榜</button>
+                <button id="tutorial">游戏教程</button>
+            </div>
+        </div>
+
+        <!-- 关卡选择 -->
+        <div id="level-select-menu" class="menu hidden">
+            <h2>关卡选择</h2>
+            <div id="world-selector">
+                <button class="world-btn active">世界 1</button>
+                <button class="world-btn">世界 2</button>
+                <button class="world-btn">世界 3</button>
+                <button class="world-btn">世界 4</button>
+                <button class="world-btn">世界 5</button>
+            </div>
+            <div id="level-grid">
+                <!-- 关卡按钮将通过JavaScript生成 -->
+            </div>
+            <button id="back-to-main">返回主菜单</button>
+        </div>
+
+        <!-- 游戏教程 -->
+        <div id="tutorial-menu" class="menu hidden">
+            <h2>游戏教程</h2>
+            <div class="tutorial-content">
+                <div class="tutorial-step">
+                    <h3>1. 基本操作</h3>
+                    <p>PC端：使用方向键控制移动，空格键切换几何形状</p>
+                    <p>移动端：触摸屏幕滑动控制方向，点击屏幕切换几何形状</p>
+                </div>
+                <div class="tutorial-step">
+                    <h3>2. 几何形状</h3>
+                    <p>圆形：速度快，适合长距离移动</p>
+                    <p>方形：防御高，可抵挡敌人攻击</p>
+                    <p>三角形：攻击力强，可破坏特定障碍物</p>
+                </div>
+                <div class="tutorial-step">
+                    <h3>3. 游戏目标</h3>
+                    <p>收集关卡中的能量晶体，达到指定数量即可通关</p>
+                    <p>注意躲避敌人和陷阱，合理利用几何形状的特性</p>
+                </div>
+                <div class="tutorial-step">
+                    <h3>4. 难度系统</h3>
+                    <p>关卡难度会随着关卡数指数型上升</p>
+                    <p>每个世界有10个关卡，共10个世界</p>
+                </div>
+            </div>
+            <button id="back-from-tutorial">返回主菜单</button>
+        </div>
+
+        <!-- 游戏界面 -->
+        <div id="game-screen" class="hidden">
+            <div id="game-header">
+                <div id="level-info">
+                    <span id="level-number">关卡 1</span>
+                    <span id="world-number">世界 1</span>
+                </div>
+                <div id="game-stats">
+                    <span id="time-left">时间: 60</span>
+                    <span id="crystals-collected">晶体: 0/10</span>
+                </div>
+            </div>
+            <canvas id="game-canvas"></canvas>
+            <div id="game-controls">
+                <button class="shape-btn active" data-shape="circle">圆形</button>
+                <button class="shape-btn" data-shape="square">方形</button>
+                <button class="shape-btn" data-shape="triangle">三角形</button>
+            </div>
+            <button id="pause-game">暂停</button>
+        </div>
+
+        <!-- 暂停菜单 -->
+        <div id="pause-menu" class="menu hidden">
+            <h2>游戏暂停</h2>
+            <button id="resume-game">继续游戏</button>
+            <button id="restart-level">重新开始</button>
+            <button id="quit-to-menu">返回主菜单</button>
+        </div>
+
+        <!-- 游戏结束菜单 -->
+        <div id="game-over-menu" class="menu hidden">
+            <h2>游戏结束</h2>
+            <div id="game-over-stats">
+                <p id="final-score">得分: 0</p>
+                <p id="final-time">时间: 0</p>
+                <p id="final-crystals">晶体: 0/10</p>
+                <div id="star-rating">
+                    <!-- 星星将通过JavaScript生成 -->
+                </div>
+            </div>
+            <button id="next-level">下一关</button>
+            <button id="retry-level">重试</button>
+            <button id="game-over-to-menu">返回主菜单</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
